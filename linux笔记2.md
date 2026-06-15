@@ -33,9 +33,9 @@
 
 * ```shell
   #gzip格式
-  tar zcvf test2vim.tar.gz testdir test.txt
+  tar czf test2vim.tar.gz testdir test.txt
   #bzip2格式
-  tar zcvf test2vim.tar.gz testdir test.txt
+  tar czf test2vim.tar.gz testdir test.txt
   ```
 
 ### 解压缩
@@ -52,20 +52,18 @@
       unzip lesson5.zip -d test
       ```
 
-    * 
-
 * 格式：**tar zxvf 压缩包名.tar.gz ----直接解压缩到当前目录**
 
   * x：解压缩
 
 * ```shell
-  tar zxvf test2vim.tar.gz
+  tar zxf test2vim.tar.gz
   ```
 
 * 将解压缩的文件存储到指目录。 使用参数-C
 
   * ```shell
-    tar zxvf test2vim.tar.gz -C outdir
+    tar zxf test2vim.tar.gz -C outdir
     ```
 
 ## 离线安装 
