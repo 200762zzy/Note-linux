@@ -11,6 +11,15 @@
 
 ### 压缩
 
+* zip（需要手动下载）
+  * apt install zip
+  * 语法 zip  选项 打包名称 打包文件/目录 打包文件2/目录2 ......
+  * 选项
+    * -r 递归打包 注意打包目录时千万要注意带上这个要不然打的就是一个空目录
+* rzsz (windows与linux互相传输)
+  * sz:linux->windows
+  * rz:windows->linux
+
 * 格式：**tar zcvf 压缩包名.tar.gz 压缩原材料**
 
   * z:使用gzip压缩格式 如果是bzip2 ，将z替换为j就可以了
@@ -30,6 +39,20 @@
   ```
 
 ### 解压缩
+
+* unzip :
+
+  * 语法 unzip  压缩包名 选项
+
+  * 选项：
+
+    * -d  在指定目录下解包
+
+      ```shell
+      unzip lesson5.zip -d test
+      ```
+
+    * 
 
 * 格式：**tar zxvf 压缩包名.tar.gz ----直接解压缩到当前目录**
 

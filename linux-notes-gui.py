@@ -318,10 +318,8 @@ class NotesApp:
         threading.Thread(target=self._do_push_thread, daemon=True).start()
 
     def _do_push_thread(self):
-        if not self.git.has_changes():
-            self._log('无变更，跳过推送')
-            self.root.after(0, lambda: messagebox.showinfo('提示', '没有需要提交的变更'))
-            return
+        code, raw, _ = self.git._run(['status', '--porcelain'])
+        self._log(f'诊断: git status --porcelain => [{code}] "{raw}"')
         ok, msg = self.git.add_commit_push()
         self._log(msg)
         self.root.after(0, self._refresh_all)
@@ -340,15 +338,11 @@ class NotesApp:
                     if now.hour == target_h and now.minute == target_m:
                         if self.last_push_date != date.today():
                             self._log(f'定时推送触发 ({target_h:02d}:{target_m:02d})')
-                            if self.git.has_changes():
-                                ok, msg = self.git.add_commit_push()
-                                self._log(f'定时推送: {msg}')
-                                if ok:
-                                    self.last_push_date = date.today()
-                                self.root.after(0, self._refresh_all)
-                            else:
-                                self._log('定时推送: 无变更，跳过')
+                            ok, msg = self.git.add_commit_push()
+                            self._log(f'定时推送: {msg}')
+                            if ok:
                                 self.last_push_date = date.today()
+                            self.root.after(0, self._refresh_all)
                 time.sleep(30)
 
         t = threading.Thread(target=run, daemon=True)
